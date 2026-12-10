@@ -13,6 +13,9 @@
           pythonImportsCheck = [ "cbrm" ];
           meta.license = with pkgs.lib.licenses; [ lgpl3Only ];  # WITH LGPL-3.0-linking-exception, see LICENSE.md
         };
+        # The library path only (httpx and selectolax, no CLI, API, MCP or VNC), from the published
+        # wheel: for a service that imports cbrm.service. See nix/cbrm-lib.nix.
+        cbrm-lib = pkgs.python3Packages.callPackage ./nix/cbrm-lib.nix { };
         default = cbrm;
       });
       devShells = forAll (pkgs: {

@@ -348,6 +348,9 @@ nix develop                   # Python with dependencies, pytest and ruff
 nix build                     # build the package; runs the tests
 ```
 
+`nix build .#cbrm-lib` builds the library path alone (httpx and selectolax, from the published wheel) for a
+service that imports `cbrm.service` and has no use for the CLI, the API or the MCP server.
+
 Without Nix:
 
 ```sh

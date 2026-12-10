@@ -89,5 +89,9 @@ API) instead of guessing. To repair:
    `uv publish ../dist/*`, the upload token in `UV_PUBLISH_TOKEN`.
 6. Check the upload: `uv tool run --from cbrm==X.Y.Z cbrm --version` in a clean environment.
 7. Copy `docs/command-reference.md` to the wiki's `Command-reference.md`.
+8. Bump the wheel pin of `nix/cbrm-lib.nix` (the library path for services that import `cbrm.service`): `version`, the
+   file URL from `https://pypi.org/pypi/cbrm/X.Y.Z/json` (the `py3-none-any.whl` entry) and its hash
+   (`nix hash convert --hash-algo sha256 --to sri <sha256 of that entry>`). The pin follows the published wheel, so it
+   is a commit after the release, not part of it. `nix build .#cbrm-lib` proves it.
 
 The mirrors follow the primary automatically.
