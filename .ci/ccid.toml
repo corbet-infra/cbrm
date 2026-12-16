@@ -1,0 +1,22 @@
+schema = 1
+project = "cbrm"
+
+[render]
+render_schema = 3
+
+# The unit tests (pytest, no network) and the lint (ruff, rules in pyproject.toml), both from the flake's dev shell, so
+# the tools are the ones flake.lock pins.
+[checks.test]
+kind = "commands"
+commands = [["nix", "develop", "--command", "pytest", "-q"]]
+
+[checks.lint]
+kind = "commands"
+commands = [["nix", "develop", "--command", "ruff", "check", "."]]
+
+[jobs.verify]
+scheduler = "forgejo"
+runs_on = "linux"
+checks = ["test", "lint"]
+workflow = "ci"
+command = ["ccid:run-declared-checks"]
